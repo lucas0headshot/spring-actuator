@@ -1,0 +1,29 @@
+name: spring-actuator
+
+networks:
+  default:
+    driver: bridge
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    restart: always
+    networks:
+      - default
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: orders_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+
+volumes:
+  postgres_data:
